@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Payment - Quiz App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        .checkout-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: var(--gray);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .checkout-form {
+            margin-top: 20px;
+        }
+
+        #card-element {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .card-errors {
+            color: #ff6b6b;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="checkout-container">
+            <h1>💳 Complete Your Payment</h1>
+            <p class="subtitle">Enter your card details to continue</p>
+
+            <div class="checkout-form">
+                <form id="payment-form">
+                    <div id="card-element">
+                        <!-- Stripe Elements will create form elements here -->
+                    </div>
+                    <div id="card-errors" class="card-errors" role="alert"></div>
+
+                    <button type="submit" id="submit-btn" class="btn-primary btn-large"
+                        style="width: 100%; margin-top: 20px;">
+                        Pay Now
+                    </button>
+                </form>
+            </div>
+
+            <div class="actions" style="margin-top: 30px; text-align: center;">
+                <button id="cancelBtn" class="btn-link">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="sounds.js"></script>
+    <script>
+        // Get client_secret from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const clientSecret = urlParams.get('client_secret');
+
+        if (!clientSecret) {
+            alert('Invalid payment session');
+            window.location.href = '/payment.html';
+        }
+
+        // Initialize Stripe with publishable key from server (supports live/test via env)
+        let stripe;
+        let elements;
+        (async () => {
+            const resp = await fetch('/api/config/stripe-publishable-key');
+            const data = await resp.json();
+            if (!data.publishableKey) {
+                alert('Payment is not configured. Missing Stripe publishable key.');
+                window.location.href = '/payment.html';
+                return;
+            }
+            stripe = Stripe(data.publishableKey);
+            elements = stripe.elements();
+
+            // Create card element
+            const cardElement = elements.create('card');
+            cardElement.mount('#card-element');
+
+            // Attach change handler after mount
+            cardElement.on('change', function (event) {
+                const displayError = document.getElementById('card-errors');
+                if (event.error) {
+                    displayError.textContent = event.error.message;
+                } else {
+                    displayError.textContent = '';
+                }
+            });
+
+            // Handle form submission once Elements are ready
+            const paymentForm = document.getElementById('payment-form');
+            paymentForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const submitBtn = document.getElementById('submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Processing...';
+
+                try {
+                    const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+                        payment_method: {
+                            card: cardElement,
+                        }
+                    });
+
+                    if (error) {
+                        alert('Payment failed: ' + error.message);
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Pay Now';
+                    } else if (paymentIntent && paymentIntent.status === 'succeeded') {
+                        alert('Payment successful!');
+                        window.location.href = '/payment.html?success=true';
+                    }
+                } catch (err) {
+                    alert('An error occurred: ' + err.message);
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Pay Now';
+                }
+            });
+        })();
+
+        // Cancel button
+        document.getElementById('cancelBtn').addEventListener('click', () => {
+            window.location.href = '/payment.html';
+        });
+    </script>
+</body>
+
+</html>

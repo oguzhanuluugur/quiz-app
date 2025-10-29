@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Quiz App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Admin Girişi</h1>
+            <p class="subtitle">Yalnızca yetkili personel</p>
+        </div>
+
+        <div class="auth-section">
+            <div class="auth-form active">
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="adminEmail" required placeholder="admin@quiz.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="adminPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary">Admin Girişi</button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="/" style="color: var(--yellow); text-decoration: none;">← Ana Sayfaya Dön</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check if already admin
+            const user = await checkAuth();
+            if (user && user.is_admin) {
+                window.location.href = '/admin.html';
+                return;
+            }
+
+            // Login form
+            document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('adminEmail').value;
+                const password = document.getElementById('adminPassword').value;
+
+                try {
+                    const data = await apiRequest('/login', {
+                        method: 'POST',
+                        body: { email, password }
+                    });
+
+                    // Check if admin
+                    if (!data.user.is_admin) {
+                        throw new Error('Admin yetkisi yok!');
+                    }
+
+                    setToken(data.token);
+                    setUser(data.user);
+                    window.location.href = '/admin.html';
+                } catch (error) {
+                    const errorEl = document.getElementById('loginError');
+                    errorEl.textContent = error.message || 'Giriş başarısız!';
+                    errorEl.classList.add('show');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+
+

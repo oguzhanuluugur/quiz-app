@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Quiz App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💳 Payment Required</h1>
+            <p class="subtitle">Please complete your payment to access the quiz</p>
+        </div>
+
+        <div class="payment-container">
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading payment plans...</p>
+            </div>
+
+            <div id="payment-plans" style="display: none;">
+                <h2>Choose Your Plan</h2>
+                <div class="plans-grid" id="plansGrid">
+                    <!-- Plans will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div id="payment-form" style="display: none;">
+                <h2>Payment Details</h2>
+                <div class="plan-summary" id="planSummary"></div>
+                <div class="payment-methods">
+                    <h3>Payment Method</h3>
+                    <div id="card-element" style="margin-bottom: 20px;">
+                        <!-- Stripe Elements will be mounted here -->
+                    </div>
+                    <button id="submitPaymentBtn" class="btn-primary btn-large" style="display: none;">
+                        Complete Payment
+                    </button>
+                    <button id="simulatePaymentBtn" class="btn-secondary btn-large">
+                        Test Payment (No card required)
+                    </button>
+                    <p class="note">Note: Test payment doesn't require a real card for testing purposes.</p>
+                </div>
+            </div>
+
+            <div id="payment-success" class="payment-success" style="display: none;">
+                <div class="success-icon">✅</div>
+                <h2>Payment Successful!</h2>
+                <p>You can now access the quiz.</p>
+                <button id="goToQuizBtn" class="btn-primary btn-large">Start Quiz</button>
+            </div>
+
+            <div class="actions" style="margin-top: 30px;">
+                <button id="logoutBtn" class="btn-link">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="sounds.js"></script>
+    <script src="payment.js"></script>
+    <script>
+        // Stripe.js loading check
+        if (typeof Stripe === 'undefined') {
+            console.warn('Stripe.js not loaded');
+        }
+    </script>
+</body>
+
+</html>

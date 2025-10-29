@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Quiz Challenge</h1>
+            <p class="subtitle">Test your knowledge in 60 seconds!</p>
+        </div>
+
+        <div id="auth-section" class="auth-section">
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form">
+                <h2>Register</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="registerName" required placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+                <div id="registerError" class="error-message"></div>
+            </div>
+        </div>
+
+        <div id="user-section" class="user-section" style="display: none;">
+            <div class="welcome-box">
+                <h2>Welcome, <span id="userName"></span>!</h2>
+                <button id="startQuizBtn" class="btn-primary btn-large">Start Quiz</button>
+                <button id="viewLeaderboardBtn" class="btn-secondary">View Leaderboard</button>
+                <button id="logoutBtn" class="btn-link">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="sounds.js"></script>
+    <script>
+        // Add click sounds to buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                // Add click sounds to all buttons
+                const buttons = document.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (typeof soundManager !== 'undefined' && soundManager.isEnabled) {
+                            soundManager.playClick();
+                        }
+                    });
+                });
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

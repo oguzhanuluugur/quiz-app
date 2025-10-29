@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="quiz-header">
+            <h1>🧠 Quiz Challenge</h1>
+            <div class="timer-container">
+                <div class="timer">
+                    <span class="timer-label">Time:</span>
+                    <span id="timer">60</span>s
+                </div>
+                <div class="score">
+                    Score: <span id="currentScore">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sound Control -->
+        <div class="sound-control">
+            <button id="soundToggle" class="sound-btn" title="Toggle Sound">
+                🔊
+            </button>
+            <input type="range" id="volumeSlider" min="0" max="100" value="50" class="volume-slider">
+        </div>
+
+        <div id="quiz-content" class="quiz-content">
+            <!-- Question will be dynamically inserted here -->
+        </div>
+
+        <div id="quiz-complete" class="quiz-complete" style="display: none;">
+            <h2>⏱️ Time's Up!</h2>
+            <div class="final-score">
+                <h3>Your Score</h3>
+                <div class="score-display">
+                    <span id="finalScore">0</span> / <span id="totalQuestions">0</span>
+                </div>
+                <div class="percentage" id="percentage">0%</div>
+            </div>
+            <div class="actions">
+                <button id="playAgainBtn" class="btn-primary">Play Again</button>
+                <button id="viewLeaderboardBtn" class="btn-secondary">View Leaderboard</button>
+                <button id="backHomeBtn" class="btn-link">Back to Home</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading questions...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="sounds.js"></script>
+    <script src="quiz.js"></script>
+</body>
+
+</html>
